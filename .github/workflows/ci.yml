@@ -76,7 +76,7 @@ jobs:
 
   test-macos:
     name: test (macos)
-    runs-on: macos-14   # Apple Silicon
+    runs-on: ${{ fromJSON(vars.FARID_M4 == 'enabled' && github.actor == 'r0verchr0me' && github.triggering_actor == 'r0verchr0me' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && '["self-hosted","macOS","ARM64","farid-m4"]' || '"macos-14"') }}
     timeout-minutes: 30
     steps:
       - name: Harden runner
@@ -118,7 +118,7 @@ jobs:
   # (it runs the macOS server binary) and needs FreeRDP, so it's its own job.
   audit-integration:
     name: audit log (macos integration)
-    runs-on: macos-14
+    runs-on: ${{ fromJSON(vars.FARID_M4 == 'enabled' && github.actor == 'r0verchr0me' && github.triggering_actor == 'r0verchr0me' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && '["self-hosted","macOS","ARM64","farid-m4"]' || '"macos-14"') }}
     timeout-minutes: 25
     steps:
       - name: Harden runner
